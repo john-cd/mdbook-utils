@@ -77,7 +77,7 @@ jobs:
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
       - name: Install compiler cache
-        uses: taiki-e/install-action@a4d3f3f761dcd95cce1b72cb61cb6d1963438177
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83
         with:
           tool: sccache@0.19.0
       # Reuse downloaded dependencies/compiler artifacts through this cache configuration. Cache
@@ -94,7 +94,7 @@ jobs:
 
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
-      - uses: taiki-e/install-action@5488ac5a951645ce95062214902ac4b6bc1a1037 # v2.87.32
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: mdbook@0.5.4,sccache@0.19.0
 
