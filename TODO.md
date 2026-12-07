@@ -35,3 +35,7 @@ For #273, PR [#279](https://github.com/john-cd/mdbook-utils/pull/279) adds a hos
 pinned `ci` image. Run [#44366470540](https://github.com/john-cd/mdbook-utils/actions/runs/44366470540)
 passed Ubuntu, Windows, macOS, coverage, MSRV, and the hosted container build on November 18, 2026.
 Local BuildKit checks also passed without warnings; actionlint, dprint, and `git diff --check` passed.
+
+## Hosted verification
+
+On `develop`, [Deploy the user guide to Pages](https://github.com/john-cd/mdbook-utils/actions/runs/46774485726) passed at `176e8109` and [Rust CI](https://github.com/john-cd/mdbook-utils/actions/runs/46774485763) passed at `176e8109`.
