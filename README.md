@@ -205,7 +205,7 @@ formatting, API docs and mdBook checks run once on Linux. Clippy replaces the re
 `cargo check` step. Container validation runs for container/workflow changes or manual dispatch.
 Coverage and MSRV checks remain independent. Tool installation no longer repeats sccache.
 
-[Trusted Windows checks](https://github.com/john-cd/local_runners/actions/workflows/rust-repositories.yml)
+[Trusted Windows checks](https://github.com/john-cd-labs/local_runners/actions/workflows/rust-repositories.yml)
 can be manually dispatched by the owner against current `develop`. J-RAZER serializes these
 checks with Book Tooling and Rust How-To. Static mode checks formatting/workflows; full mode
 runs Clippy, tests and doctests with two Cargo workers and requires 15 GiB free on D:.
