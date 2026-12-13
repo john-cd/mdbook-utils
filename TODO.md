@@ -11,12 +11,7 @@ Recheck the live issue before starting.
 
 ### Ready
 
-- [#294](https://github.com/john-cd/mdbook-utils/issues/294) Integrate the hosted
-  cache fix after CI passes on the branch that includes the Windows installer fix.
-  The [first run](https://github.com/john-cd/mdbook-utils/actions/runs/49115656143)
-  exported the cache. The [repeat run](https://github.com/john-cd/mdbook-utils/actions/runs/49115906073)
-  reused six BuildKit steps and reduced image build time from 87 to 24 seconds.
-  Both runs passed code and guide tests with publishing and deployment disabled.
+None.
 
 ### Blocked
 
@@ -42,5 +37,12 @@ passed Ubuntu, Windows, macOS, coverage, MSRV, and the hosted container build on
 Local BuildKit checks also passed without warnings; actionlint, dprint, and `git diff --check` passed.
 
 ## Hosted verification
+
+The hosted container cache fix merged at `5ce6e08` and closed
+[#294](https://github.com/john-cd/mdbook-utils/issues/294). The
+[first run](https://github.com/john-cd/mdbook-utils/actions/runs/49115656143)
+exported the cache. The [repeat run](https://github.com/john-cd/mdbook-utils/actions/runs/49115906073)
+reused six BuildKit steps and reduced image build time from 87 to 24 seconds.
+Both runs passed code and guide tests with publishing and deployment disabled.
 
 On `develop`, [Deploy the user guide to Pages](https://github.com/john-cd/mdbook-utils/actions/runs/46774485726) passed at `176e8109` and [Rust CI](https://github.com/john-cd/mdbook-utils/actions/runs/46774485763) passed at `176e8109`.
