@@ -48,7 +48,7 @@ Events: `workflow_dispatch`. Branch/path filters and manual defaults are defined
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | --- | --- | --- | --- | --- |
-| build | "ubuntu-latest" | [] | Successful dependencies (default) | Basic information; Code checkout; Set up Docker Buildx; Git status and tags; Create output folder; Build Docker image; Build / test the code and the user guide; Build / test the code and the user guide AND PUBLISH to crates.io; Setup Github Pages; Upload artifact |
+| build | "ubuntu-latest" | [] | Successful dependencies (default) | Basic information; Code checkout; Set up Docker Buildx; Git status and tags; Create output folder; Expose the GitHub Actions cache runtime; Build Docker image; Build / test the code and the user guide; Build / test the code and the user guide AND PUBLISH to crates.io; Setup Github Pages; Upload artifact |
 | pages-deploy | "ubuntu-latest" | "build" | ${{ inputs.deploy_to_gh_pages }} | Deploy to GitHub Pages |
 
 ### [Release binaries](release.yml)
