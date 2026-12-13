@@ -150,8 +150,25 @@ jobs:
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        if: runner.os != 'Windows'
         with:
           tool: mdbook@0.5.4
+
+      - name: Install pinned mdBook on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = '0.5.4'
+          $sha256 = '8a6b2421aa522de06d746871d2b8fff9c8d71773467e310a4516d2566e7f2de4'
+          $asset = "mdbook-v$version-x86_64-pc-windows-msvc.zip"
+          $archive = Join-Path $env:RUNNER_TEMP $asset
+          $destination = Join-Path $env:RUNNER_TEMP "mdbook-$version"
+          Invoke-WebRequest "https://github.com/rust-lang/mdBook/releases/download/v$version/$asset" -OutFile $archive
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $sha256) {
+            throw 'The downloaded mdBook archive did not match its SHA-256 pin.'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination
+          $destination | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       # Clippy performs compiler checking for these targets/features as well as linting. Keep a
       # separate cargo check only when it covers a different compiler, target or feature set.
