@@ -6,12 +6,17 @@
 
 ## Ready and blocked issues
 
-Snapshot: November 20, 2026, from live GitHub issues. No open issues remain.
+Snapshot: December 13, 2026, from live GitHub issues.
 Recheck the live issue before starting.
 
 ### Ready
 
-None.
+- [#294](https://github.com/john-cd/mdbook-utils/issues/294) Integrate the hosted
+  cache fix after CI passes on the branch that includes the Windows installer fix.
+  The [first run](https://github.com/john-cd/mdbook-utils/actions/runs/49115656143)
+  exported the cache. The [repeat run](https://github.com/john-cd/mdbook-utils/actions/runs/49115906073)
+  reused six BuildKit steps and reduced image build time from 87 to 24 seconds.
+  Both runs passed code and guide tests with publishing and deployment disabled.
 
 ### Blocked
 
