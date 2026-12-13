@@ -91,8 +91,15 @@ jobs:
           # git describe --tags
       - name: Create output folder
         run: mkdir -p ./user_guide_book/
+      # The Compose CLI uses the runner cache runtime for the type=gha backend.
+      - name: Expose the GitHub Actions cache runtime
+        uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
       - name: Build Docker image
-        run: docker compose -f .devcontainer/compose.yaml -f .devcontainer/compose.ci.yaml build
+        run: |
+          set -euo pipefail
+          : "${ACTIONS_RESULTS_URL:?GitHub Actions cache service URL is missing}"
+          : "${ACTIONS_RUNTIME_TOKEN:?GitHub Actions cache runtime token is missing}"
+          docker compose -f .devcontainer/compose.yaml -f .devcontainer/compose.ci.yaml build
       - name: Build / test the code and the user guide
         run: docker compose -f .devcontainer/compose.yaml -f .devcontainer/compose.ci.yaml run --rm mdbook-utils
         if: ${{ !inputs.publish }}

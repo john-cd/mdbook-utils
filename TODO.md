@@ -6,12 +6,13 @@
 
 ## Ready and blocked issues
 
-Snapshot: November 20, 2026, from live GitHub issues. No open issues remain.
+Snapshot: December 13, 2026, from live GitHub issues.
 Recheck the live issue before starting.
 
 ### Ready
 
-None.
+- [#294](https://github.com/john-cd/mdbook-utils/issues/294) Verify hosted build
+  cache export and reuse with both publishing inputs disabled.
 
 ### Blocked
 
