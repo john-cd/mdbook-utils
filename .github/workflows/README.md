@@ -22,6 +22,11 @@ repository-level Actions enable/disable settings remain independent of these tra
 
 ### [Rust CI](ci.yml)
 
+Code validation runs on Linux and Windows by default. When hosted capacity and credits
+permit, run `gh workflow run ci.yml --ref develop -f macos=true` to include macOS.
+This optional run has a separate concurrency group so it cannot cancel regular CI.
+The release workflow still builds both Apple silicon and Intel macOS archives.
+
 Events: `pull_request, push, workflow_dispatch`. Branch/path filters and manual defaults are defined in the linked file.
 
 | Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |

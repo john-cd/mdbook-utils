@@ -26,12 +26,17 @@ on:
   push:
     branches: [develop]
   workflow_dispatch:
+    inputs:
+      macos:
+        description: Include hosted macOS validation when capacity and credits permit
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}${{ inputs.macos && '-with-macos' || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -87,7 +92,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: >-
+          ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.macos
+          && '["ubuntu-latest","windows-latest","macos-latest"]'
+          || '["ubuntu-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
