@@ -3,6 +3,7 @@
 //! TODO Reviewed ??-??-2026.
 
 use std::env;
+use std::process::ExitCode;
 
 use anyhow::Result;
 use tracing::debug;
@@ -23,7 +24,7 @@ mod cli;
 /// # Panics
 ///
 /// Panics if another global tracing subscriber has already been installed.
-fn main() -> Result<()> {
+fn main() -> Result<ExitCode> {
     // Load environment variables from a `.env` file in the current directory,
     // if it exists. If variables with the same names already
     // exist in the environment, their values are preserved.
@@ -51,7 +52,12 @@ fn main() -> Result<()> {
     } else {
         EnvFilter::new("info")
     };
-    tracing_subscriber::fmt().with_env_filter(env_filter).init();
+    let logs = tracing_subscriber::fmt().with_env_filter(env_filter);
+    if matches!(&cmd, Command::Links(command) if cli::links_commands::report_only(command)) {
+        logs.with_writer(std::io::stderr).init();
+    } else {
+        logs.init();
+    }
 
     // Retrieves default configuration (from `book.toml`, env. vars,
     // or hard-coded defaults); also stores global_opts.
@@ -63,7 +69,9 @@ fn main() -> Result<()> {
             cli::refdefs_commands::run(subcmd, &config)?;
         }
         Command::Links(subcmd) => {
-            cli::links_commands::run(subcmd, &config)?;
+            if cli::links_commands::run(subcmd, &config)? {
+                return Ok(ExitCode::from(3));
+            }
         }
         Command::Markdown(subcmd) => {
             cli::markdown_commands::run(subcmd, &config)?;
@@ -78,5 +86,5 @@ fn main() -> Result<()> {
            *     println!("NOT IMPLEMENTED");
            * } */
     }
-    Ok(())
+    Ok(ExitCode::SUCCESS)
 }

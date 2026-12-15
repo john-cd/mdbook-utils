@@ -78,7 +78,7 @@ pub(crate) struct Configuration {
     /// `BOOK_ROOT_DIR_PATH` environment variable:
     /// the book's root directory (which contains `book.toml`),
     /// typically '.'
-    book_root_dir_path: PathBuf,
+    pub(super) book_root_dir_path: PathBuf,
 
     /// `MARKDOWN_DIR_PATH` environment variable:
     /// Markdown source directory,

@@ -36,6 +36,7 @@ Consult the [User Guide][mdbook-utils-user-guide] for installation and usage ins
   - `write-inline`: Write the external (`http`/`https`) inline links and autolinks to a Markdown file, without modifying the sources. `--link-format reference|inline|autolink` selects the output syntax (default `reference`). Reference labels use the kebab-cased link text; URL-only autolinks use a crate/repository/page label inferred from known URL patterns or the final URL path segment. Collisions get a numeric suffix (`docs`, `docs-2`). To rewrite sources in place, use `book_tooling`'s `inline-links`.
   - `duplicate-links`: Identify duplicate links/labels.
   - `broken-links`: Identify broken links.
+  - `reference-baseline` and `check-references`: [Compare unresolved references offline](user_guide/src/usage/links.md#offline-reference-checks).
 - `markdown`: Manage code blocks and includes.
   - `extract-code-examples`: Extract Rust code examples to separate files.
   - `replace-code-examples-by-includes`: Replace code examples with `{{#include}}` statements.

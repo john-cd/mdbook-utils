@@ -4,7 +4,7 @@
 
 ## Offline reference checks for pull requests
 
-Proposal [#299](https://github.com/john-cd/mdbook-utils/issues/299) | [Proposed design](architecture.md#proposed-design-for-offline-reference-checks-for-pull-requests)
+Implemented in [#299](https://github.com/john-cd/mdbook-utils/issues/299) | [Design](architecture.md#design-for-offline-reference-checks-for-pull-requests)
 
 A maintainer should be able to check only newly unresolved Markdown reference labels in a book
 with existing defects. Use the configured source directory and require no network access.

@@ -2,12 +2,18 @@
 //!
 //! TODO Reviewed ??-??-2026.
 
+use std::io::Write as _;
+use std::path::PathBuf;
+
+use anyhow::Context as _;
 use anyhow::Result;
 use clap::Args;
 use clap::Subcommand;
 use console::style;
 use mdbook_utils::api::LinkFormat;
+use mdbook_utils::api::ReferenceBaseline;
 
+use super::args::MarkdownDirArgs;
 use super::args::MarkdownSrcDirAndDestFileArgs;
 use super::config::Configuration;
 use super::run_logged;
@@ -53,6 +59,25 @@ pub(crate) struct WriteInlineArgs {
 /// Command-line subcommands to handle links
 #[derive(Subcommand, Debug)]
 pub(crate) enum LinksSubCommand {
+    /// Print a complete offline unresolved-reference baseline as JSON.
+    ReferenceBaseline(
+        /// Markdown source selection.
+        MarkdownDirArgs,
+    ),
+
+    /// Compare unresolved references against an explicit baseline (exit 3 for regressions).
+    CheckReferences {
+        /// Markdown source selection.
+        #[command(flatten)]
+        src: MarkdownDirArgs,
+        /// Read the JSON baseline created by reference-baseline.
+        #[arg(long)]
+        baseline: PathBuf,
+        /// Emit a Markdown review summary instead of JSON.
+        #[arg(long)]
+        markdown: bool,
+    },
+
     /// Write all existing links to a Markdown file
     WriteAll(
         /// Source directory and destination for the complete link report.
@@ -81,9 +106,45 @@ pub(crate) enum LinksSubCommand {
     ),
 }
 
-/// Process "links" subcommands of the command-line interface
-pub(crate) fn run(subcmd: LinksSubCommand, config: &Configuration) -> Result<()> {
+/// Return true only for commands whose standard output must contain a report alone.
+pub(crate) const fn report_only(command: &LinksSubCommand) -> bool {
+    matches!(
+        command,
+        LinksSubCommand::ReferenceBaseline(_) | LinksSubCommand::CheckReferences { .. }
+    )
+}
+
+/// Run the selected report. Return true only for a complete comparison with regressions.
+pub(crate) fn run(subcmd: LinksSubCommand, config: &Configuration) -> Result<bool> {
     match subcmd {
+        LinksSubCommand::ReferenceBaseline(src) => {
+            let path = config.markdown_src_dir_path(src, "./src/")?;
+            let scan = ReferenceBaseline::scan(&config.book_root_dir_path, &path)?;
+            writeln!(
+                std::io::stdout().lock(),
+                "{}",
+                serde_json::to_string_pretty(&scan)?
+            )?;
+        }
+        LinksSubCommand::CheckReferences {
+            src,
+            baseline,
+            markdown,
+        } => {
+            let path = config.markdown_src_dir_path(src, "./src/")?;
+            let data = std::fs::read(&baseline)
+                .with_context(|| format!("Cannot read baseline {}", baseline.display()))?;
+            let prior = serde_json::from_slice(&data).context("Invalid reference baseline")?;
+            let report =
+                ReferenceBaseline::scan(&config.book_root_dir_path, &path)?.compare(prior)?;
+            let output = if markdown {
+                report.markdown()?
+            } else {
+                serde_json::to_string_pretty(&report)?
+            };
+            writeln!(std::io::stdout().lock(), "{output}")?;
+            return Ok(!report.new.is_empty());
+        }
         LinksSubCommand::WriteAll(args) => {
             let markdown_src_dir_path = config.markdown_src_dir_path(args.src, "./src/")?;
             let links_dest_path = config.dest_file_path(args.dest, "all_links.md");
@@ -174,7 +235,7 @@ pub(crate) fn run(subcmd: LinksSubCommand, config: &Configuration) -> Result<()>
             )?;
         }
     }
-    Ok(())
+    Ok(false)
 }
 
 /// Tests for link command dispatch and output.
@@ -262,7 +323,7 @@ mod tests {
             LinksSubCommand::WriteAll(paths(&missing, &dest)),
             &Configuration::default(),
         );
-        assert!(result.is_err());
+        result.expect_err("A missing source should fail before writing the report");
         assert!(!dest.exists());
         Ok(())
     }

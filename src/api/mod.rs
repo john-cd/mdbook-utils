@@ -23,6 +23,9 @@ mod markdown;
 /// Reference definition generation, merging, and output.
 mod refdefs;
 
+/// Baseline and comparison for unresolved Markdown references.
+mod reference_check;
+
 /// Sitemap generation from a book's summary and rendered pages.
 mod sitemap;
 
@@ -31,4 +34,5 @@ pub use debug::*;
 pub use links::*;
 pub use markdown::*;
 pub use refdefs::*;
+pub use reference_check::*;
 pub use sitemap::*;

@@ -14,6 +14,8 @@ Commands:
   write-inline     Write all existing inline / autolinks (i.e., not written as reference-style links) to a Markdown file
   duplicate-links  Identify links that repeat the same label, URL and title (inline links: the same URL) and write them to a Markdown file
   broken-links     Identify broken links (i.e. without reference definition) and write to a Markdown file
+  reference-baseline  Print a complete offline unresolved-reference baseline as JSON
+  check-references    Compare unresolved references against an explicit baseline (exit 3 for regressions)
   help             Print this message or the help of the given subcommand(s)
 
 Options:
@@ -53,3 +55,23 @@ validate every URI component. A destination accepted by CommonMark syntax may
 still contain a malformed percent escape and remains its original destination.
 
 {{#include ../refs.md}}
+
+### Offline reference checks
+
+From the book root, capture the base revision before editing chapters. Keep the JSON outside
+the Markdown source directory. Use a fresh filename because shell redirection replaces files.
+
+```sh
+mdbook-utils links reference-baseline > before.json
+# After editing or switching to the proposed revision
+mdbook-utils links check-references --baseline before.json --markdown
+```
+
+Omit `--markdown` for JSON. Each chapter and lowercase label pair has a list of one-based
+lines, one entry per use. Moving lines keeps a finding in `existing`. A new pair or an
+increased count appears in `new`. A missing pair appears in `resolved` after a complete scan.
+Renaming a chapter changes its key. Definitions apply across the book.
+
+Exit code 0 means no regression, 3 means new or increased findings, and 1 means a scan or
+baseline error. Treat an error as inconclusive. Keep the same book-relative source path
+for both scans. The comparison reads the baseline without updating it and never fetches URLs.

@@ -12,6 +12,12 @@ cargo add mdbook-utils
 
 The grouped library operations are under `mdbook_utils::api`. The CLI uses these same functions after its private `src/cli` layer parses arguments, resolves command options, and reports results. Report renderers return owned text, leaving callers to choose output paths and write policies; file-writing convenience operations remain available for compatibility.
 
+For [offline reference checks](usage/links.md#offline-reference-checks), call
+`mdbook_utils::api::ReferenceBaseline::scan(book, source)` with both directory paths.
+Save the result as JSON on the base revision. On the proposed revision,
+`current.compare(baseline)?` returns the new, existing and resolved groups.
+Call `changes.markdown()?` for a review summary.
+
 Render a link report and choose the output file in the calling application:
 
 ```rust,ignore
