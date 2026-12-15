@@ -55,13 +55,13 @@ harness = false
 
 [dependencies]
 # Flexible concrete Error type built on std::error::Error
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 # A simple to use, efficient, and full-featured Command Line Argument Parser
-clap = { version = "4.6.7", features = ["derive", "env"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
 # A terminal and console abstraction for Rust
-console = "0.16.6"
+console = "0.16.8"
 # A command line prompting library.
-dialoguer = { version = "0.12.0", features = ["history", "completion"] }
+dialoguer = { version = "0.12.1", features = ["history", "completion"] }
 # A well-maintained fork of the dotenv crate
 dotenvy = "0.15.7"
 # Represents sets of enum variants as compact, type-safe bit flags.
@@ -79,23 +79,23 @@ quick-xml = "0.42.0"
 # Either acts as rayon or creates a single-threaded facade
 rayon = "1.12.0"
 # A lightweight regex engine that optimizes for binary size and compilation time.
-regex = "1.13.1"
+regex = "1.13.2"
 # A generic serialization/deserialization framework
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 # A JSON serialization file format
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # A library for managing temporary files and directories.
 tempfile = "3.27.0"
 # A native Rust encoder and decoder of TOML-formatted files and streams. Provides implementations of the standard Serialize/Deserialize traits for...
-toml = { version = "1.2.1", features = ["parse"] }
+toml = { version = "1.2.3", features = ["parse"] }
 # Application-level tracing for Rust.
-tracing = "0.1.44"
+tracing = "0.1.45"
 # Utilities for implementing and composing `tracing` subscribers.
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 # URL library for Rust, based on the WHATWG URL Standard
-url = "2.5.8"
+url = "2.5.9"
 # Recursively walk a directory.
-walkdir = "2.5.0"
+walkdir = "2.5.1"
 
 [dev-dependencies]
 
