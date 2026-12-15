@@ -43,3 +43,20 @@ source dir -> `fs` (read all `.md`) -> `parser` (events) -> writer
 - `cargo run --example generate_indexes`
 - `cargo run --example link_report`
 - `cargo bench` (std-only timing in `benches/parse_links.rs`)
+
+## Proposed design for offline reference checks for pull requests
+
+Proposal [#299](https://github.com/john-cd/mdbook-utils/issues/299) | [Requirements](requirements.md#offline-reference-checks-for-pull-requests)
+
+Expose structured occurrences from the existing reference analysis behind `src/api/links.rs`.
+Resolve paths with the existing configuration precedence. Key a finding by normalized chapter
+path and parser-normalized label. Retain all line locations and occurrence counts so an
+additional use in the same chapter is visible.
+
+Keep baseline creation explicit and separate from comparison. Version the schema and source-root
+policy. Sort findings by key. Report regressions and incomplete scans separately and never infer
+recovery from absent input after a read failure.
+
+Render a short Markdown summary and machine-readable output from one comparison. Write only to
+an explicit safe destination or standard output. External HTTP availability stays with
+book_tooling.
