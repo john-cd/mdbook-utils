@@ -62,8 +62,8 @@ done
 export CARGO_TARGET_DIR := target_dir
 export CARGO_BUILD_TARGET_DIR := target_dir
 export CARGO_BUILD_BUILD_DIR := build_dir
-export RUSTC_WRAPPER := "sccache"
-export CARGO_BUILD_RUSTC_WRAPPER := "sccache"
+export RUSTC_WRAPPER := env("RUSTC_WRAPPER", "sccache")
+export CARGO_BUILD_RUSTC_WRAPPER := env("CARGO_BUILD_RUSTC_WRAPPER", "sccache")
 export CARGO_INCREMENTAL := "0"
 export SCCACHE_DIR := code_sccache_root
 export SCCACHE_BASEDIRS := sccache_basedirs
