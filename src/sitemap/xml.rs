@@ -19,7 +19,7 @@ use quick_xml::writer::Writer;
 ///
 /// Returns an error if the XML cannot be written.
 pub(super) fn write_xml<W: Write>(links: &[String], w: &mut W) -> anyhow::Result<()> {
-    let mut writer = Writer::new_with_indent(w, b' ', 2);
+    let mut writer = Writer::new_with_indent(w, ' ', 2);
 
     writer.write_bom().map_err(|_e| {
         anyhow!("[write_xml] Failed to write byte-order-marks to the XML document.")
