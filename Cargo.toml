@@ -75,7 +75,7 @@ percent-encoding = "2.3.2"
 # A pull parser for CommonMark
 pulldown-cmark = "0.13.6"
 # pulldown-cmark = { version = "0.12", default-features = false, features = ["simd"] }
-quick-xml = "0.42.0"
+quick-xml = "0.43.0"
 # Either acts as rayon or creates a single-threaded facade
 rayon = "1.12.0"
 # A lightweight regex engine that optimizes for binary size and compilation time.
@@ -95,7 +95,7 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 # URL library for Rust, based on the WHATWG URL Standard
 url = "2.5.9"
 # Recursively walk a directory.
-walkdir = "2.5.1"
+walkdir = "3.1.1"
 
 [dev-dependencies]
 
